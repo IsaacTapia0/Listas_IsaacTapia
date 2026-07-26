@@ -14,13 +14,25 @@ def contar_pares_impares(numeros):
     return pares, impares
 
 
-# Solicitar 10 números al usuario
-numeros = []
-for i in range(10):
-    num = int(input("Número {}: ".format(i+1)))
-    numeros.append(num)
+def main():
+    print("=== Contador de Pares e Impares ===\n")
 
-# Contar y mostrar resultados
-p, i = contar_pares_impares(numeros)
-print("Pares:", p)
-print("Impares:", i)
+    numeros = []
+
+    try:
+        for i in range(10):
+            num = int(input(f"Número {i+1}: "))
+            numeros.append(num)
+
+        p, imp = contar_pares_impares(numeros)
+
+        print(f"\nLista ingresada: {numeros}")
+        print(f"Pares: {p}")
+        print(f"Impares: {imp}")
+
+    except ValueError:
+        print("Error: Ingresa solo números enteros.")
+
+
+if __name__ == "__main__":
+    main()
