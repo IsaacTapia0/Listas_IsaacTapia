@@ -22,15 +22,32 @@ def minimo_manual(lista):
     return minimo
 
 
-# Solicitar 8 números al usuario
-numeros = []
-for i in range(8):
-    valor = int(input(f"Número {i+1}: "))
-    numeros.append(valor)
+def main():
+    print("=== Máximo y Mínimo Manual ===\n")
 
-# Calcular y mostrar máximo y mínimo
-mayor_manual = maximo_manual(numeros)
-menor_manual = minimo_manual(numeros)
+    numeros = []
 
-print("Mayor (manual):", mayor_manual)
-print("Menor (manual):", menor_manual)
+    try:
+        for i in range(8):
+            valor = int(input(f"Número {i+1}: "))
+            numeros.append(valor)
+
+        if len(numeros) == 0:
+            print("No se ingresaron números.")
+            return
+
+        mayor_manual = maximo_manual(numeros)
+        menor_manual = minimo_manual(numeros)
+
+        print(f"\nLista ingresada: {numeros}")
+        print(f"Mayor (manual): {mayor_manual}")
+        print(f"Menor (manual): {menor_manual}")
+        print(f"Mayor con max(): {max(numeros)}")
+        print(f"Menor con min(): {min(numeros)}")
+
+    except ValueError:
+        print("Error: Ingresa solo números enteros.")
+
+
+if __name__ == "__main__":
+    main()
