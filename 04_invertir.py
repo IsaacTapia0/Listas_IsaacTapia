@@ -8,14 +8,32 @@ def invertir_manual(lista):
     return invertida
 
 
-# Solicitar 6 números al usuario
-numeros = []
-for i in range(6):
-    valor = int(input(f"Número {i+1}: "))
-    numeros.append(valor)
+def main():
+    print("=== Invertir Lista ===\n")
 
-# Mostrar lista original e invertida
-print("Original:", numeros)
+    numeros = []
 
-invertida = invertir_manual(numeros)
-print("Invertida:", invertida)
+    try:
+        for i in range(6):
+            valor = int(input(f"Número {i+1}: "))
+            numeros.append(valor)
+
+        if len(numeros) == 0:
+            print("No se ingresaron números.")
+            return
+
+        invertida = invertir_manual(numeros)
+
+        print(f"\nOriginal: {numeros}")
+        print(f"Invertida (manual): {invertida}")
+        print(f"Invertida con [::-1]: {numeros[::-1]}")
+
+        if invertida == numeros[::-1]:
+            print("Los resultados coinciden.")
+
+    except ValueError:
+        print("Error: Ingresa solo números enteros.")
+
+
+if __name__ == "__main__":
+    main()
